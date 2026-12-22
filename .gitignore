@@ -8,3 +8,4 @@ android/local.properties
 android/.gradle/
 ios/Pods/
 macos/Pods/
+firmware/simulator/build/

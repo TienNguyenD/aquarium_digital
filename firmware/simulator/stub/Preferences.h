@@ -1,0 +1,1 @@
+struct Preferences{bool begin(const char*,bool);int32_t getInt(const char*,int32_t);size_t putInt(const char*,int32_t);bool isKey(const char*);size_t getBytesLength(const char*);size_t getBytes(const char*,void*,size_t);size_t putBytes(const char*,const void*,size_t);bool remove(const char*);};

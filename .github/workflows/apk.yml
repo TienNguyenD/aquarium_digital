@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main, master]
-    paths-ignore: ['docs/**', 'README.md']
+    paths-ignore: ['docs/**', 'firmware/**', 'tai_lieu/**', 'tool/test_web.py', '**.md']
   workflow_dispatch:
 
 permissions:

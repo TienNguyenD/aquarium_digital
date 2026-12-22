@@ -1,45 +1,41 @@
-# Bể Cá
+# Bể cá trong khối kính
 
-App Flutter điều khiển bể cá Escreen ESP32 qua Bluetooth.
+Bể cá kỹ thuật số chạy trên mạch **Escreen ESP32 1.47"**, nhìn qua khối kính tách tia nên cá trông như bơi lơ lửng. Điều khiển bằng điện thoại: nghiêng máy để đổ đồ ăn, vẽ cá bằng ngón tay rồi thả vào bể.
 
-- **Cho ăn:** dốc điện thoại sang trái, phải hoặc úp đầu máy xuống, hạt rơi vào bể đúng phía đó.
-- **Vẽ cá:** vẽ bằng ngón tay, xem cá bơi thử rồi thả vào bể. Vẽ đầu cá quay sang phải.
-- **Trong bể:** xem cá lớn đến đâu, vớt ra, thả lại, đổi số cá `<o)))><`.
+- **Bản web:** https://tiennguyend.github.io/aquarium_digital/ (mở bằng Chrome trên Android)
+- **App Android:** [tải be_ca.apk](https://github.com/TienNguyenD/aquarium_digital/releases/latest/download/be_ca.apk)
 
-## Bản web
+## Dùng thử
 
-Thư mục `docs/` là bản web, làm được mọi việc như app mà không cần cài. Cần mở qua HTTPS, trên Chrome của Android.
-iPhone: Safari chỉ đọc được cảm biến nghiêng, muốn kết nối bể thì mở bằng ứng dụng Bluefy.
+1. Nạp `firmware/Escreen_Fish_App` vào mạch ([cách nạp](tai_lieu/firmware.md#nạp-vào-mạch)).
+2. Đặt khối kính lên màn hình, cổng USB ở bên phải người nhìn.
+3. Mở bản web hoặc app, bấm **Kết nối**. Trên web thì chọn **Be Ca Escreen**.
 
-## Lấy file APK mà không cần cài Flutter
+Mạch chỉ nhận một điện thoại một lúc, nên đóng app trước khi dùng web.
 
-1. Tạo repo mới trên GitHub và đẩy toàn bộ thư mục này lên nhánh `main`.
-2. Mở tab **Actions**, chờ "Build APK" có dấu xanh.
-3. Mở mục **Releases**, tải `be_ca.apk` về điện thoại rồi cài (cho phép cài từ nguồn không xác định).
+| Nút BOOT trên mạch | Tác dụng |
+|---|---|
+| Bấm 1 lần | Thả thức ăn |
+| Bấm 2 lần | Đổi số cá `<o)))><` |
+| Giữ 1 giây | Đổi hướng nhìn |
 
-APK này ký bằng khoá thử nghiệm: dùng cá nhân được, không đưa lên Google Play được.
-Mỗi lần build có thể ra khoá khác, nên nếu báo xung đột khi cập nhật thì gỡ bản cũ trước.
+## Trong repo có gì
 
-## Cài đặt từ mã nguồn
+| Thư mục | Nội dung |
+|---|---|
+| `firmware/Escreen_Fish_App` | **Firmware chính**, có Bluetooth, dùng với app và web |
+| `firmware/Escreen_Glyph_Fish` | Bản cá ký tự, không có Bluetooth |
+| `firmware/Escreen_Aquarium` | Bể cá màu chi tiết, không có Bluetooth |
+| `firmware/simulator` | Chạy firmware trên máy tính để thử, không cần mạch |
+| `lib`, `test`, `pubspec.yaml` | App Flutter |
+| `docs` | Bản web. GitHub Pages đăng đúng thư mục này, nên đừng để tài liệu ở đây |
+| `tool` | `setup.dart` tạo thư mục Android/iOS/macOS, `test_web.py` thử bản web |
+| `tai_lieu` | Tài liệu để phát triển tiếp |
 
-Mạch phải chạy sketch trong `firmware/Escreen_Fish_App`. Máy tính cần Flutter SDK, Android Studio (Android) hoặc Xcode (iPhone).
+## Tài liệu
 
-```
-cd be_ca
-dart run tool/setup.dart
-flutter run
-```
-
-Lệnh `setup.dart` chỉ cần chạy một lần: nó tạo thư mục Android/iOS/macOS và thêm quyền Bluetooth, cảm biến.
-Với iPhone, mở `ios/Runner.xcworkspace` và chọn Team ở mục Signing trước khi chạy.
-
-Phải thử trên điện thoại thật, vì máy ảo không có Bluetooth.
-
-## Khi không kết nối được
-
-- Kiểm tra bể đang cắm nguồn và app đã được cấp quyền Bluetooth. Android 11 trở xuống cần thêm quyền Vị trí và bật định vị.
-- Bể chỉ nhận một điện thoại một lúc.
-
-## Sửa giao thức
-
-Mã lệnh nằm ở `lib/model/protocol.dart` và đầu file `Escreen_Fish_App.ino`. Sửa bên này thì phải sửa bên kia.
+1. [Phần cứng](tai_lieu/phan_cung.md): chân kết nối, khối kính, hướng hiển thị
+2. [Firmware](tai_lieu/firmware.md): cách nạp, cấu trúc code, các giới hạn
+3. [Giao thức Bluetooth](tai_lieu/giao_thuc_bluetooth.md): từng byte giữa điện thoại và mạch
+4. [App và web](tai_lieu/app_va_web.md): cấu trúc, cách build, cách phát hành
+5. [Nhật ký và hướng phát triển](tai_lieu/nhat_ky_va_huong_phat_trien.md): đã làm gì, vì sao, còn gì chưa xong
