@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bể Cá</title>
+<meta name="theme-color" content="#04070b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--black:#04070b;--panel:#0d151d;--edge:#223240;--text:#e4f1f7;--dim:#8aa3b2;--water:#46c8ff;--weed:#28eb96;--food:#ffbe46;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--black);color:var(--text);font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;min-height:48px;padding:0 16px;border-radius:24px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.main{background:var(--water);color:var(--black);font-weight:600;width:100%}
+.soft{background:var(--edge);width:100%}
+.link{color:var(--water)}
+#link{display:flex;align-items:center;gap:12px;padding:max(6px,env(safe-area-inset-top)) 8px 6px 20px;min-height:60px}
+#link span{flex:1}
+#dot{width:9px;height:9px;border-radius:50%;background:var(--food);flex:none}
+main{flex:1;min-height:0;position:relative}
+section{position:absolute;inset:0;display:none;flex-direction:column}
+section.on{display:flex}
+nav{display:flex;background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:60px;border-radius:0;color:var(--dim);padding:0}
+nav button[aria-selected=true]{color:var(--water);font-weight:600;box-shadow:inset 0 3px var(--water)}
+h2{font-size:18px;margin:26px 0 8px}
+h2:first-child{margin-top:4px}
+p{margin:0}
+.dim{color:var(--dim)}
+#jarbox{flex:1;min-height:0;position:relative;overflow:hidden}
+#jar{position:absolute;inset:0;width:100%;height:100%}
+#tip{position:absolute;inset:24px 24px auto;text-align:center;pointer-events:none}
+#tip b{display:block;font-size:24px;font-weight:500;margin-bottom:4px}
+.foot{padding:12px 20px 16px;display:grid;gap:10px}
+#draw{padding:4px 16px 14px;gap:8px}
+#padbox{flex:1;min-height:120px;position:relative;border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:#000}
+#pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#swim{width:100%;height:60px}
+.row{display:flex;align-items:center}
+.row button{padding:0}
+.ink{flex:1;display:grid;place-items:center}
+.ink i{width:30px;height:30px;border-radius:50%;background:var(--c)}
+.ink[aria-pressed=true] i{box-shadow:0 0 0 3px var(--black),0 0 0 6px var(--text)}
+.pen{width:48px;display:grid;place-items:center}
+.pen i{border-radius:50%;background:var(--edge)}
+.pen[aria-pressed=true] i{background:var(--water)}
+#undo,#clear{padding:0 8px;white-space:nowrap;color:var(--water)}
+#tank{overflow:auto;padding:12px 20px 24px;display:none}
+#tank.on{display:block}
+.seg{display:flex;border:1px solid var(--edge);border-radius:24px;overflow:hidden}
+.seg button{flex:1;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--water);color:var(--black);font-weight:600}
+.fish{display:flex;align-items:center;gap:12px;padding:8px 0}
+.fish canvas{width:104px;height:68px;flex:none}
+.fish>div{flex:1}
+.bar{height:5px;border-radius:3px;background:var(--edge);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--weed)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-variant-numeric:tabular-nums}
+dt{color:var(--dim)}dd{margin:0;text-align:right}
+#say{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 16px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+#say.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#say{transition:none}}
+</style>
+</head>
+<body>
+<header id="link"><i id="dot"></i><span id="status" role="status">Chưa kết nối với bể</span><button id="connect" class="link">Kết nối</button></header>
+<main>
+  <section id="feed" class="on">
+    <div id="jarbox"><canvas id="jar" aria-label="Hũ đồ ăn"></canvas>
+      <div id="tip"><b>Nghiêng để cho ăn</b><p class="dim" id="hint">Dốc điện thoại sang trái, phải hoặc úp đầu máy xuống bể.</p></div></div>
+    <div class="foot"><button class="main" id="start">Bật cảm biến nghiêng</button><button class="soft" id="pinch">Thả một nhúm</button></div>
+  </section>
+  <section id="draw">
+    <div id="padbox"><canvas id="pad" aria-label="Khung vẽ cá, đầu cá quay sang phải"></canvas></div>
+    <canvas id="swim" aria-hidden="true"></canvas>
+    <div class="row" id="inks"></div>
+    <div class="row"><span id="pens" class="row" style="flex:1"></span><button id="undo">Hoàn tác</button><button id="clear">Xoá hết</button></div>
+    <button class="main" id="release">Thả vào bể</button>
+  </section>
+  <section id="tank"><div id="inside"></div>
+    <h2>Thông tin máy</h2><dl id="info"></dl></section>
+</main>
+<nav role="tablist"><button role="tab" data-tab="feed" aria-selected="true">Cho ăn</button><button role="tab" data-tab="draw" aria-selected="false">Vẽ cá</button><button role="tab" data-tab="tank" aria-selected="false">Trong bể</button></nav>
+<div id="say" role="alert"></div>
+<script src="fish.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

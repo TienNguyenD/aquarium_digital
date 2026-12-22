@@ -6,6 +6,11 @@ App Flutter điều khiển bể cá Escreen ESP32 qua Bluetooth.
 - **Vẽ cá:** vẽ bằng ngón tay, xem cá bơi thử rồi thả vào bể. Vẽ đầu cá quay sang phải.
 - **Trong bể:** xem cá lớn đến đâu, vớt ra, thả lại, đổi số cá `<o)))><`.
 
+## Bản web
+
+Thư mục `docs/` là bản web, làm được mọi việc như app mà không cần cài. Cần mở qua HTTPS, trên Chrome của Android.
+iPhone: Safari chỉ đọc được cảm biến nghiêng, muốn kết nối bể thì mở bằng ứng dụng Bluefy.
+
 ## Lấy file APK mà không cần cài Flutter
 
 1. Tạo repo mới trên GitHub và đẩy toàn bộ thư mục này lên nhánh `main`.
